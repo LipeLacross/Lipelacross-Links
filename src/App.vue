@@ -1,7 +1,9 @@
 <template>
   <div id="app">
     <LoadingScreen />
+    <BackgroundEffect />
     <SocialLinks />
+    <CustomCursor />
   </div>
 </template>
 
@@ -9,6 +11,8 @@
 import { onMounted } from 'vue'
 import SocialLinks from './components/SocialLinks.vue'
 import LoadingScreen from './components/LoadingScreen.vue'
+import BackgroundEffect from './components/BackgroundEffect.vue'
+import CustomCursor from './components/CustomCursor.vue'
 import { useLoadingStore } from './modules/loading'
 
 const loadingStore = useLoadingStore()
