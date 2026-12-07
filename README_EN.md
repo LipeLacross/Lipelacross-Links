@@ -1,4 +1,4 @@
-## 🌐 [English Version of README](README_EN.md)
+## 🌐 [Versão em Português do README](README.md)
 
 # Social Media Links
 
@@ -20,7 +20,7 @@ A centralized hub for social media links with a modern look, smooth animations, 
 - **Vue.js 3:** For building the user interface and experience.
 - **TypeScript:** Static typing for improved reliability and code quality.
 - **Pinia:** Centralized state management.
-- **JavaScript (ES6+):** For interactivity, animation logic, and component behavior.
+- **JavaScript (ES6+) / TypeScript:** Interactivity and animations in JS; state and data typed in TS.
 - **HTML5:** Project structure.
 - **CSS3:** Modern styles, responsiveness, and advanced animations.
 - **Vite:** Fast development and build tool.
@@ -31,18 +31,20 @@ A centralized hub for social media links with a modern look, smooth animations, 
 ```
 src/
 ├── assets/                    # Images and icons
-│   ├── Photo Profile.png      # Profile picture
+│   ├── profile.webp           # Profile picture (400×400, optimized)
 │   ├── instagram.png          # Instagram icon
 │   ├── linkedin.png           # LinkedIn icon
 │   ├── youtube.png            # YouTube icon
 │   ├── github.png             # GitHub icon
-│   ├── logo.png               # Logo
-│   ├── logo.svg               # Logo SVG
+│   ├── logo.webp              # LacrossTech link logo
+│   ├── logo.svg               # Loading screen logo
 │   └── *.css                  # Global styles
 │
 ├── components/                # Vue components
 │   ├── LoadingScreen.vue      # Loading screen with animations
-│   └── SocialLinks.vue        # Profile and social links
+│   ├── SocialLinks.vue        # Profile and social links
+│   ├── BackgroundEffect.vue   # 3D background and particle canvas
+│   └── CustomCursor.vue       # Custom cursor (desktop)
 │
 ├── modules/                   # Logic and state with TypeScript
 │   ├── loading.ts             # Pinia store for loading control
@@ -53,6 +55,7 @@ src/
 │
 ├── App.vue                    # Root component
 ├── main.js                    # Application entry point
+├── vite-env.d.ts              # Vite types (asset imports)
 └── vue-shim.d.ts              # Vue type declarations
 ```
 
@@ -80,6 +83,8 @@ The project uses a modular architecture with **Pinia** for state management:
 
 - **`LoadingScreen.vue`** - Splash screen with animations
 - **`SocialLinks.vue`** - Displays profile and dynamic links from store
+- **`BackgroundEffect.vue`** - Interactive 3D background with particle canvas
+- **`CustomCursor.vue`** - Custom cursor with trail and click shockwaves
 
 ## 🛠️ How to Run the Project
 
@@ -112,9 +117,10 @@ Follow the steps below to run the project locally:
 ## 🔄 Available Scripts
 
 ```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run preview  # Preview production build locally
+npm run dev        # Start development server
+npm run build      # Build for production
+npm run preview    # Preview production build locally
+npm run typecheck  # Validate types with vue-tsc
 ```
 
 ## 🌐 Deployment
@@ -136,7 +142,10 @@ npm run preview  # Preview production build locally
 ## 📝 Development Notes
 
 - Images are imported directly in TypeScript modules for better optimization with Vite.
+- Profile picture and logo are served as **WebP** (`profile.webp`, `logo.webp`) to reduce page weight.
 - Global state is managed via Pinia for easier maintenance and scalability.
-- TypeScript ensures type-safety throughout the application.
+- TypeScript ensures type-safety in stores and components; run `npm run typecheck` before building.
+- The loading screen lasts `LOADING_DURATION_MS` (2000 ms) and the progress bar is synced to that duration.
 - Scoped CSS in components prevents style conflicts.
+- The custom cursor is only enabled on devices with a mouse (`hover: hover` and `pointer: fine`).
 

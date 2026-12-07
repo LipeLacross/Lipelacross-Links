@@ -20,7 +20,7 @@ Centralizador de links de redes sociais com visual moderno, animações e tela d
 - **Vue.js 3:** Construção de interface/user experience.
 - **TypeScript:** Tipagem estática para melhor confiabilidade.
 - **Pinia:** Gerenciamento centralizado de estado.
-- **JavaScript ES6+:** Interatividade, lógica de animação e componentes.
+- **JavaScript ES6+ / TypeScript:** Interatividade e animações em JS; estado e dados tipados em TS.
 - **HTML5:** Estrutura.
 - **CSS3:** Estilos modernos, responsividade e animações avançadas.
 - **Vite:** Desenvolvimento e build ultra rápido.
@@ -31,18 +31,20 @@ Centralizador de links de redes sociais com visual moderno, animações e tela d
 ```
 src/
 ├── assets/                    # Imagens e ícones
-│   ├── Photo Profile.png      # Foto de perfil
+│   ├── profile.webp           # Foto de perfil (400×400, otimizada)
 │   ├── instagram.png          # Ícone Instagram
 │   ├── linkedin.png           # Ícone LinkedIn
 │   ├── youtube.png            # Ícone YouTube
 │   ├── github.png             # Ícone GitHub
-│   ├── logo.png               # Logo
-│   ├── logo.svg               # Logo SVG
+│   ├── logo.webp              # Logo do link LacrossTech
+│   ├── logo.svg               # Logo da tela de loading
 │   └── *.css                  # Estilos globais
 │
 ├── components/                # Componentes Vue
 │   ├── LoadingScreen.vue      # Tela de loading com animações
-│   └── SocialLinks.vue        # Perfil e links sociais
+│   ├── SocialLinks.vue        # Perfil e links sociais
+│   ├── BackgroundEffect.vue   # Fundo 3D e canvas de constelações
+│   └── CustomCursor.vue       # Cursor customizado (desktop)
 │
 ├── modules/                   # Lógica e estado com TypeScript
 │   ├── loading.ts             # Store Pinia para controle de loading
@@ -53,6 +55,7 @@ src/
 │
 ├── App.vue                    # Componente raiz
 ├── main.js                    # Ponto de entrada da aplicação
+├── vite-env.d.ts              # Tipos do Vite (imports de assets)
 └── vue-shim.d.ts              # Declarações de tipos Vue
 ```
 
@@ -80,6 +83,8 @@ O projeto utiliza uma arquitetura modular com **Pinia** para gerenciamento de es
 
 - **`LoadingScreen.vue`** - Tela de splash com animação
 - **`SocialLinks.vue`** - Exibe perfil e links dinâmicos da store
+- **`BackgroundEffect.vue`** - Fundo 3D interativo com canvas de partículas
+- **`CustomCursor.vue`** - Cursor customizado com rastro e ondas de clique
 
 ## 🛠️ Abrir e Rodar o Projeto
 
@@ -113,9 +118,10 @@ Para iniciar o projeto localmente, siga os passos abaixo:
 ## 🔄 Scripts Disponíveis
 
 ```bash
-npm run dev      # Inicia servidor de desenvolvimento
-npm run build    # Faz build para produção
-npm run preview  # Visualiza build de produção localmente
+npm run dev        # Inicia servidor de desenvolvimento
+npm run build      # Faz build para produção
+npm run preview    # Visualiza build de produção localmente
+npm run typecheck  # Valida os tipos com vue-tsc
 ```
 
 ## 🌐 Deploy
@@ -131,7 +137,10 @@ npm run preview  # Visualiza build de produção localmente
 ## 📝 Notas de Desenvolvimento
 
 - As imagens são importadas diretamente nos modules TypeScript para melhor otimização com Vite.
+- Foto de perfil e logo são servidas em **WebP** (`profile.webp`, `logo.webp`) para reduzir o peso da página.
 - O estado global é gerenciado via Pinia para facilitar manutenção e escalabilidade.
-- TypeScript garante type-safety em toda a aplicação.
+- TypeScript garante type-safety nas stores e componentes; rode `npm run typecheck` antes do build.
+- A tela de loading dura `LOADING_DURATION_MS` (2000 ms) e a barra de progresso é sincronizada com esse tempo.
 - CSS scoped em componentes evita conflitos de estilos.
+- O cursor customizado só é ativado em dispositivos com mouse (`hover: hover` e `pointer: fine`).
 

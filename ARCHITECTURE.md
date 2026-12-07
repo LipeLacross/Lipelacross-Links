@@ -10,11 +10,15 @@ Lipelacross-Links/
 ├── src/
 │   ├── assets/                      # Imagens, ícones e estilos globais
 │   │   ├── *.css                    # Estilos (base.css, main.css)
-│   │   ├── *.png / *.svg            # Imagens e ícones
+│   │   ├── profile.webp             # Foto de perfil otimizada (400×400)
+│   │   ├── logo.webp / logo.svg     # Logo (link e tela de loading)
+│   │   └── *.png                    # Ícones das redes sociais
 │   │
 │   ├── components/                  # Componentes Vue
 │   │   ├── LoadingScreen.vue        # Tela de carregamento
-│   │   └── SocialLinks.vue          # Perfil e links sociais
+│   │   ├── SocialLinks.vue          # Perfil e links sociais
+│   │   ├── BackgroundEffect.vue     # Fundo 3D e canvas de partículas
+│   │   └── CustomCursor.vue         # Cursor customizado (desktop)
 │   │
 │   ├── modules/                     # Stores Pinia (TypeScript)
 │   │   ├── loading.ts               # Estado do loading
@@ -25,6 +29,7 @@ Lipelacross-Links/
 │   │
 │   ├── App.vue                      # Componente raiz
 │   ├── main.js                      # Entry point
+│   ├── vite-env.d.ts                # Tipos do Vite (imports de assets)
 │   └── vue-shim.d.ts                # Type declarations
 │
 ├── tsconfig.json                    # Config TypeScript
@@ -53,7 +58,7 @@ Lipelacross-Links/
 - CSS scoped evita conflitos
 
 ### Manutenibilidade
-- TypeScript previne bugs em tempo de desenvolvimento
+- TypeScript previne bugs em tempo de desenvolvimento (`npm run typecheck`)
 - Estado centralizado facilita debug
 - Estrutura previsível facilita localização de código
 
@@ -120,7 +125,7 @@ npm update            # Atualizar (minor/patch)
 npm install pkg@latest # Atualizar pacote específico
 ```
 
-Após atualizar: `npm run dev` → `npm run build` → `npm run preview`
+Após atualizar: `npm run dev` → `npm run typecheck` → `npm run build` → `npm run preview`
 
 **Corrigir bugs**:
 1. Reproduzir o bug
@@ -188,18 +193,19 @@ import MyFeature from './components/MyFeature.vue'
 
 **4. Testar e Documentar**:
 ```bash
-npm run dev     # Testar localmente
-npm run build   # Build de produção
-npm run preview # Preview do build
+npm run dev       # Testar localmente
+npm run typecheck # Validar tipos (vue-tsc)
+npm run build     # Build de produção
+npm run preview   # Preview do build
 ```
 
 Atualizar README.md se for feature importante.
 
 ---
 
-**Última atualização**: Fevereiro 2026  
-**Versão do projeto**: 2.0 (Pinia + TypeScript)  
-**Manutenedor**: Felipe Moreira
+**Última atualização**: Dezembro 2026  
+**Versão do projeto**: 2.1 (Pinia + TypeScript, assets WebP e typecheck)  
+**Mantenedor**: Felipe Moreira
 
 
 
