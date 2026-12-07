@@ -2,12 +2,12 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
 // Importar imagens
-import profilePic from '@/assets/Photo Profile.png'
+import profilePic from '@/assets/profile.webp'
 import instagramIcon from '@/assets/instagram.png'
 import linkedinIcon from '@/assets/linkedin.png'
 import youtubeIcon from '@/assets/youtube.png'
 import githubIcon from '@/assets/github.png'
-import logoIcon from '@/assets/logo.png'
+import logoIcon from '@/assets/logo.webp'
 
 interface SocialLink {
   name: string
