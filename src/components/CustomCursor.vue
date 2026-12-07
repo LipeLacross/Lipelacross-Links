@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 
 interface Particle {
   x: number
@@ -81,7 +81,7 @@ const dotStyle = computed(() => ({
 }))
 
 const ringStyle = computed(() => ({
-  transform: `translate3d(${ringX.value}px, ${ringY.value}px, 0) rotateX(${tiltX.value}deg) rotateY(${tiltY.value}deg)`
+  transform: `translate3d(${ringX.value}px, ${ringY.value}px, 0) rotateX(${tiltX.value}deg) rotateY(${tiltY.value}deg) scale(${isClicking.value ? 0.8 : 1})`
 }))
 
 function createParticle(x: number, y: number, burst = false) {
@@ -228,11 +228,13 @@ function resizeCanvas() {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
   if (!hasFinePointer) return
 
   isEnabled.value = true
+  // O canvas só existe no DOM depois do re-render disparado por isEnabled
+  await nextTick()
   resizeCanvas()
 
   window.addEventListener('resize', resizeCanvas)
@@ -389,8 +391,8 @@ onUnmounted(() => {
   backdrop-filter: blur(2px);
 }
 
-.cursor-ring.is-clicking {
-  transform: scale(0.8);
+.cursor-dot.is-clicking {
+  box-shadow: 0 0 24px #ffffff, 0 0 44px #ffdd48;
 }
 
 @keyframes ringSpin {

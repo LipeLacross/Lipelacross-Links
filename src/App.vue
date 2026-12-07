@@ -8,21 +8,23 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, onUnmounted } from 'vue'
 import SocialLinks from './components/SocialLinks.vue'
 import LoadingScreen from './components/LoadingScreen.vue'
 import BackgroundEffect from './components/BackgroundEffect.vue'
 import CustomCursor from './components/CustomCursor.vue'
-import { useLoadingStore } from './modules/loading'
+import { useLoadingStore, LOADING_DURATION_MS } from './modules/loading'
 
 const loadingStore = useLoadingStore()
+let loadingTimer = null
 
 onMounted(() => {
-  // Inicia o loading simulado (2 segundos)
-  setTimeout(() => {
+  loadingTimer = setTimeout(() => {
     loadingStore.stopLoading()
-  }, 2000)
+  }, LOADING_DURATION_MS)
+})
+
+onUnmounted(() => {
+  if (loadingTimer) clearTimeout(loadingTimer)
 })
 </script>
-
-<style src="./assets/main.css"></style>

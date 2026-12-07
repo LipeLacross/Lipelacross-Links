@@ -39,8 +39,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap');
-
 .loading-overlay {
   position: fixed;
   inset: 0;

@@ -6,59 +6,68 @@
       <div class="gyro-ring gyro-2" aria-hidden="true"></div>
       <div class="orbital-glow" aria-hidden="true"></div>
 
-      <img
-        :src="userProfileStore.profile.profilePic"
-        :alt="`Foto de ${userProfileStore.profile.name}`"
-        class="profile-pic"
+      <button
+        type="button"
+        class="profile-button"
+        :aria-label="`Animar foto de ${userProfileStore.profile.name}`"
         @click="userProfileStore.toggleProfileAnimation"
-        :class="{ animate: userProfileStore.isAnimating }"
-      />
+      >
+        <img
+          :src="userProfileStore.profile.profilePic"
+          :alt="`Foto de ${userProfileStore.profile.name}`"
+          class="profile-pic"
+          :class="{ animate: userProfileStore.isAnimating }"
+        />
+      </button>
     </div>
 
-    <!-- Card com 3D Tilt e Tracing Border Beam -->
-    <div class="content-container" :style="cardTransformStyle">
-      <!-- Feixe de luz correndo pela borda (Border Beam) -->
-      <div class="border-beam" aria-hidden="true"></div>
-      <div class="card-sheen" :style="cardSheenStyle" aria-hidden="true"></div>
+    <!-- Palco do card: mantém os orbitais posicionados em relação ao card -->
+    <div class="card-stage">
+      <!-- Card com 3D Tilt e Tracing Border Beam -->
+      <div class="content-container" :style="cardTransformStyle">
+        <!-- Feixe de luz correndo pela borda (Border Beam) -->
+        <div class="border-beam" aria-hidden="true"></div>
+        <div class="card-sheen" :style="cardSheenStyle" aria-hidden="true"></div>
 
-      <!-- Badge de escassez interativo -->
-      <div class="status-badge">
-        <span class="status-dot"></span>
-        <span class="status-text">Agenda lotada</span>
+        <!-- Badge de escassez interativo -->
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span class="status-text">Agenda lotada</span>
+        </div>
+
+        <div class="info-container">
+          <h1 class="name">{{ userProfileStore.profile.name }}</h1>
+          <p class="role">{{ userProfileStore.profile.role }}</p>
+        </div>
+
+        <div class="links-container">
+          <a
+            v-for="link in userProfileStore.profile.socialLinks"
+            :key="link.name"
+            :href="link.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            :class="link.name.toLowerCase()"
+            :title="link.title"
+            @mousemove="onButtonHover"
+            @mouseleave="onButtonLeave"
+          >
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <img :src="link.icon" :alt="link.name" class="social-icon" />
+            <span class="link-label">{{ link.name }}</span>
+            <span class="arrow-indicator" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
 
-      <div class="info-container">
-        <h1 class="name">{{ userProfileStore.profile.name }}</h1>
-        <p class="role">{{ userProfileStore.profile.role }}</p>
+      <!-- Elementos 3D Visuais ao redor do Card (Orbitais e Flutuantes) -->
+      <div class="card-orbiters" aria-hidden="true">
+        <div class="orb-3d orb-sphere-1" :style="orbSphere1Style"></div>
+        <div class="orb-3d orb-ring-1" :style="orbRing1Style"></div>
+        <div class="orb-3d orb-sphere-2" :style="orbSphere2Style"></div>
+        <div class="orb-3d orb-pill-1" :style="orbPill1Style"></div>
       </div>
-
-      <div class="links-container">
-        <a
-          v-for="link in userProfileStore.profile.socialLinks"
-          :key="link.name"
-          :href="link.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="social-link"
-          :class="link.name.toLowerCase()"
-          :title="link.title"
-          @mousemove="onButtonHover"
-          @mouseleave="onButtonLeave"
-        >
-          <span class="btn-shimmer" aria-hidden="true"></span>
-          <img :src="link.icon" :alt="link.name" class="social-icon" />
-          <span class="link-label">{{ link.name }}</span>
-          <span class="arrow-indicator" aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Elementos 3D Visuais ao redor do Card (Orbitais e Flutuantes) -->
-    <div class="card-orbiters" aria-hidden="true">
-      <div class="orb-3d orb-sphere-1" :style="orbSphere1Style"></div>
-      <div class="orb-3d orb-ring-1" :style="orbRing1Style"></div>
-      <div class="orb-3d orb-sphere-2" :style="orbSphere2Style"></div>
-      <div class="orb-3d orb-pill-1" :style="orbPill1Style"></div>
     </div>
   </div>
 </template>
@@ -98,7 +107,11 @@ function onMouseLeave() {
   sheenY.value = 50
 }
 
+// Em dispositivos sem hover real (toque), o transform magnético fica preso
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+
 function onButtonHover(e: MouseEvent) {
+  if (!canHover) return
   const btn = e.currentTarget as HTMLElement
   const rect = btn.getBoundingClientRect()
   const offsetX = (e.clientX - (rect.left + rect.width / 2)) * 0.12
@@ -160,6 +173,21 @@ const orbPill1Style = computed(() => ({
   align-items: center;
   justify-content: center;
   transform-style: preserve-3d;
+}
+
+.profile-button {
+  position: relative;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  line-height: 0;
+}
+
+.profile-button:focus-visible {
+  outline: 3px solid #1f1f1f;
+  outline-offset: 4px;
 }
 
 .gyro-ring {
@@ -235,6 +263,14 @@ const orbPill1Style = computed(() => ({
   100% { transform: scale(1) rotate(0deg); }
 }
 
+/* Palco do card: referência de posicionamento dos orbitais */
+.card-stage {
+  position: relative;
+  width: 92%;
+  max-width: 320px;
+  transform-style: preserve-3d;
+}
+
 /* Card Principal com Border Beam */
 .content-container {
   display: flex;
@@ -251,15 +287,13 @@ const orbPill1Style = computed(() => ({
     0 24px 50px rgba(0, 0, 0, 0.08),
     0 6px 20px rgba(255, 221, 72, 0.3),
     inset 0 1px 2px rgba(255, 255, 255, 0.95);
-  width: 92%;
-  max-width: 320px;
+  width: 100%;
   box-sizing: border-box;
   position: relative;
   z-index: 2;
   transform-style: preserve-3d;
   transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
-  overflow: hidden;
 }
 
 .border-beam {
@@ -568,11 +602,14 @@ const orbPill1Style = computed(() => ({
     height: 164px;
   }
 
+  .card-stage {
+    width: 95%;
+    max-width: 320px;
+  }
+
   .content-container {
     padding: 20px 16px 24px;
     border-radius: 30px;
-    width: 95%;
-    max-width: 320px;
   }
 
   .status-badge {
